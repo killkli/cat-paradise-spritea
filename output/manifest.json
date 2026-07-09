@@ -16,7 +16,8 @@
         "a": "sprites/raw/characters/cat_mochi_sheet_a.png",
         "b": "sprites/raw/characters/cat_mochi_sheet_b.png",
         "c": "sprites/raw/characters/cat_mochi_sheet_c.png",
-        "d": "sprites/raw/characters/cat_mochi_sheet_d.png"
+        "d": "sprites/raw/characters/cat_mochi_sheet_d.png",
+        "e": "sprites/raw/characters/cat_mochi_sheet_e.png"
       },
       "processed_dir": "sprites/processed/characters/mochi"
     },
@@ -27,7 +28,8 @@
         "a": "sprites/raw/characters/cat_tiger_sheet_a.png",
         "b": "sprites/raw/characters/cat_tiger_sheet_b.png",
         "c": "sprites/raw/characters/cat_tiger_sheet_c.png",
-        "d": "sprites/raw/characters/cat_tiger_sheet_d.png"
+        "d": "sprites/raw/characters/cat_tiger_sheet_d.png",
+        "e": "sprites/raw/characters/cat_tiger_sheet_e.png"
       },
       "processed_dir": "sprites/processed/characters/tiger"
     },
@@ -38,7 +40,8 @@
         "a": "sprites/raw/characters/cat_luna_sheet_a.png",
         "b": "sprites/raw/characters/cat_luna_sheet_b.png",
         "c": "sprites/raw/characters/cat_luna_sheet_c.png",
-        "d": "sprites/raw/characters/cat_luna_sheet_d.png"
+        "d": "sprites/raw/characters/cat_luna_sheet_d.png",
+        "e": "sprites/raw/characters/cat_luna_sheet_e.png"
       },
       "processed_dir": "sprites/processed/characters/luna"
     },
@@ -49,7 +52,8 @@
         "a": "sprites/raw/characters/cat_cocoa_sheet_a.png",
         "b": "sprites/raw/characters/cat_cocoa_sheet_b.png",
         "c": "sprites/raw/characters/cat_cocoa_sheet_c.png",
-        "d": "sprites/raw/characters/cat_cocoa_sheet_d.png"
+        "d": "sprites/raw/characters/cat_cocoa_sheet_d.png",
+        "e": "sprites/raw/characters/cat_cocoa_sheet_e.png"
       },
       "processed_dir": "sprites/processed/characters/cocoa"
     }

@@ -2,43 +2,51 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Cat Paradise Kids Game</title>
   <style>
     :root {
-      --bg: #fff8ef;
-      --panel: rgba(255,255,255,0.88);
-      --accent: #ff7fb0;
-      --accent-2: #7c5cff;
+      --bg1: #fff6e7;
+      --bg2: #ffe7f3;
+      --panel: rgba(255,255,255,0.92);
       --text: #3d3142;
+      --accent: #ff7fb0;
+      --accent2: #7c5cff;
+      --soft: #f4ebff;
+      --line: #e7d8ff;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: Arial, "Noto Sans TC", sans-serif;
-      background: linear-gradient(180deg, #fff6e7, #ffe7f3);
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
       color: var(--text);
     }
     .app {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 14px;
     }
-    h1 { margin: 0 0 8px; font-size: 28px; }
-    .subtitle { margin: 0 0 14px; font-size: 15px; }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    .subtitle { margin: 0 0 12px; font-size: 15px; }
     .layout {
       display: grid;
-      grid-template-columns: 1fr 320px;
-      gap: 16px;
+      grid-template-columns: 1fr 340px;
+      gap: 14px;
       align-items: start;
+    }
+    .stage-wrap {
+      display: grid;
+      gap: 12px;
     }
     canvas {
       width: 100%;
       aspect-ratio: 16 / 9;
       display: block;
-      border-radius: 18px;
+      border-radius: 20px;
       background: #ddd;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.14);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.14);
+      touch-action: none;
     }
     .panel {
       background: var(--panel);
@@ -47,10 +55,7 @@
       box-shadow: 0 10px 24px rgba(0,0,0,0.08);
       backdrop-filter: blur(8px);
     }
-    .panel h2 {
-      margin: 0 0 10px;
-      font-size: 18px;
-    }
+    .panel h2 { margin: 0 0 10px; font-size: 18px; }
     .cards {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -59,74 +64,130 @@
     }
     .card {
       border: 2px solid transparent;
-      border-radius: 14px;
-      padding: 10px;
+      border-radius: 16px;
+      padding: 12px 10px;
       background: white;
       cursor: pointer;
-      transition: transform .15s ease, border-color .15s ease;
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
     }
     .card.active {
       border-color: var(--accent);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(255,127,176,0.22);
+      box-shadow: 0 10px 20px rgba(255,127,176,0.22);
     }
-    .keys {
+    .touch-grid {
       display: grid;
-      gap: 8px;
-      font-size: 14px;
-      line-height: 1.4;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .key {
-      display: inline-block;
-      min-width: 28px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      background: #f4ebff;
-      border: 1px solid #dbcaff;
+    .touch-btn {
+      min-height: 64px;
+      border: none;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      font-size: 18px;
       font-weight: 700;
-      text-align: center;
-      margin-right: 6px;
+      color: var(--text);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .touch-btn.primary { background: #fff0f6; }
+    .touch-btn.depth { background: #eef4ff; }
+    .touch-btn:active { transform: scale(0.97); }
+    .action-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .small-btn {
+      min-height: 58px;
+      border: none;
+      border-radius: 16px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
     }
     .speech-list {
-      margin-top: 12px;
-      font-size: 14px;
       display: grid;
       gap: 8px;
-    }
-    .footer-note {
+      font-size: 14px;
       margin-top: 10px;
+    }
+    .status {
+      font-size: 14px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+    .legend {
       font-size: 13px;
       color: #6e5a75;
+      margin-top: 8px;
+      line-height: 1.5;
     }
-    @media (max-width: 980px) {
+    @media (max-width: 1100px) {
       .layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .app { padding: 10px; }
+      h1 { font-size: 24px; }
+      .touch-btn { min-height: 70px; font-size: 20px; }
+      .small-btn { min-height: 64px; font-size: 17px; }
     }
   </style>
 </head>
 <body>
   <div class="app">
     <h1>貓咪樂園舞台遊戲</h1>
-    <p class="subtitle">讓小朋友控制貓咪走路、聊天、揮手與開心表演。</p>
+    <p class="subtitle">平板友善版：點大按鈕就能控制貓咪左右走、前後走、聊天與表演。</p>
     <div class="layout">
-      <div>
+      <div class="stage-wrap">
         <canvas id="game" width="1280" height="720"></canvas>
       </div>
       <div class="panel">
         <h2>選角色</h2>
         <div class="cards" id="cards"></div>
-        <h2>操作方式</h2>
-        <div class="keys">
-          <div><span class="key">1-4</span>切換主控貓咪</div>
-          <div><span class="key">←</span><span class="key">→</span>左右走路</div>
-          <div><span class="key">Space</span>開始 / 停止聊天</div>
-          <div><span class="key">Enter</span>切換下一句台詞</div>
-          <div><span class="key">W</span>揮手</div>
-          <div><span class="key">H</span>開心</div>
-          <div><span class="key">N</span>點頭</div>
+
+        <h2>走路控制</h2>
+        <div class="touch-grid">
+          <button class="touch-btn" data-move="left">⬅️<br>左走</button>
+          <button class="touch-btn depth" data-move="back">🔼<br>後退</button>
+          <button class="touch-btn" data-move="right">➡️<br>右走</button>
+          <div></div>
+          <button class="touch-btn depth" data-move="forward">🔽<br>前進</button>
+          <div></div>
         </div>
+
+        <h2>聊天 / 表演</h2>
+        <div class="action-row">
+          <button class="small-btn" data-action="talkToggle">聊天</button>
+          <button class="small-btn" data-action="nextLine">下一句</button>
+          <button class="small-btn" data-action="wave">揮手</button>
+          <button class="small-btn" data-action="happy">開心</button>
+        </div>
+        <div class="action-row">
+          <button class="small-btn" data-action="nod">點頭</button>
+          <button class="small-btn" data-action="reset">回中間</button>
+          <button class="small-btn" data-action="prevChar">上一隻</button>
+          <button class="small-btn" data-action="nextChar">下一隻</button>
+        </div>
+
         <div class="speech-list" id="speechList"></div>
-        <div class="footer-note">主控角色會有亮光底座與對話泡泡。</div>
+        <div class="status" id="statusBox"></div>
+        <div class="legend">
+          鍵盤也能用：<br>
+          `1-4` 切角色、`← →` 左右走、`↑ ↓` 前後走、`Space` 聊天、`Enter` 下一句。
+        </div>
       </div>
     </div>
   </div>
@@ -136,24 +197,13 @@
     const ctx = canvas.getContext('2d');
     const cardsEl = document.getElementById('cards');
     const speechListEl = document.getElementById('speechList');
+    const statusBox = document.getElementById('statusBox');
 
     const characters = [
-      {
-        id: 'mochi', name: 'Mochi', color: '#7fdcc8', x: 430, baseline: 545,
-        lines: ['你好，我是 Mochi！', '我們一起在舞台上玩吧！', '按空白鍵就可以聊天喔！']
-      },
-      {
-        id: 'tiger', name: 'Tiger', color: '#ffb25c', x: 320, baseline: 555,
-        lines: ['我是 Tiger，我最會走來走去！', '按左右鍵讓我表演走路吧！', '我們一起探險！']
-      },
-      {
-        id: 'luna', name: 'Luna', color: '#9e8cff', x: 590, baseline: 545,
-        lines: ['我是 Luna，我喜歡優雅地說話。', '你可以讓我點頭或指方向。', '舞台燈光好漂亮喔！']
-      },
-      {
-        id: 'cocoa', name: 'Cocoa', color: '#ffd65e', x: 770, baseline: 555,
-        lines: ['我是 Cocoa，我最喜歡跟朋友聊天。', '按 W 看我揮手！', '大家一起玩最開心！']
-      }
+      { id: 'mochi', name: 'Mochi', color: '#7fdcc8', x: 430, depth: 0.38, lines: ['你好，我是 Mochi！', '我們一起在舞台上玩吧！', '按聊天按鈕就可以說話喔！'] },
+      { id: 'tiger', name: 'Tiger', color: '#ffb25c', x: 320, depth: 0.48, lines: ['我是 Tiger，我最會走來走去！', '按左右鍵或大按鈕讓我表演走路吧！', '我們一起探險！'] },
+      { id: 'luna', name: 'Luna', color: '#9e8cff', x: 590, depth: 0.36, lines: ['我是 Luna，我喜歡優雅地說話。', '你可以讓我前後走進舞台深處。', '舞台燈光好漂亮喔！'] },
+      { id: 'cocoa', name: 'Cocoa', color: '#ffd65e', x: 770, depth: 0.5, lines: ['我是 Cocoa，我最喜歡跟朋友聊天。', '我也可以走到舞台前面喔！', '大家一起玩最開心！'] }
     ];
 
     const state = {
@@ -162,11 +212,22 @@
       lastTime: 0,
       background: null,
       images: {},
-      actions: ['idle', 'walk', 'wave', 'happy', 'nod'],
+      moveTouch: null,
+      canvasRect: null
     };
 
-    function asset(path) {
-      return `../${path}`;
+    function asset(path) { return `../${path}`; }
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function baselineFromDepth(depth) {
+      return lerp(500, 610, depth);
+    }
+    function scaleFromDepth(depth) {
+      return lerp(0.68, 1.02, depth);
+    }
+    function bubbleY(char, imgH) {
+      return char.baseline - imgH - 52;
     }
 
     function createCards() {
@@ -174,7 +235,7 @@
       characters.forEach((char, index) => {
         const btn = document.createElement('button');
         btn.className = 'card';
-        btn.innerHTML = `<strong>${index + 1}. ${char.name}</strong><br>主控切換`;
+        btn.innerHTML = `<div>${index + 1}. ${char.name}</div><div style="font-size:12px;font-weight:400;margin-top:4px;">點我切換</div>`;
         btn.addEventListener('click', () => setActive(index));
         cardsEl.appendChild(btn);
       });
@@ -190,10 +251,16 @@
     function renderSpeechList() {
       const active = characters[state.activeIndex];
       speechListEl.innerHTML = `<strong>目前台詞：</strong>${active.lines.map((t, i) => `<div>${i + 1}. ${t}</div>`).join('')}`;
+      updateStatus();
+    }
+
+    function updateStatus() {
+      const active = characters[state.activeIndex];
+      statusBox.innerHTML = `主控角色：<strong>${active.name}</strong><br>舞台深度：${active.depth.toFixed(2)}（越大越靠前）<br>目前動作：${active.actionLabel || active.action || 'idle'}`;
     }
 
     function setActive(index) {
-      state.activeIndex = index;
+      state.activeIndex = (index + characters.length) % characters.length;
       renderCards();
       renderSpeechList();
     }
@@ -213,6 +280,12 @@
         state.images[char.id] = {
           idle: await loadImage(asset(`sprites/processed/characters/${char.id}/idle.png`)),
           walk: await loadImage(asset(`sprites/processed/characters/${char.id}/walk.png`)),
+          walkAway: [
+            await loadImage(asset(`sprites/processed/characters/${char.id}/walk_away_1.png`)),
+            await loadImage(asset(`sprites/processed/characters/${char.id}/walk_away_2.png`)),
+            await loadImage(asset(`sprites/processed/characters/${char.id}/walk_away_3.png`)),
+            await loadImage(asset(`sprites/processed/characters/${char.id}/walk_away_4.png`))
+          ],
           wave: await loadImage(asset(`sprites/processed/characters/${char.id}/wave.png`)),
           happy: await loadImage(asset(`sprites/processed/characters/${char.id}/happy.png`)),
           nod: await loadImage(asset(`sprites/processed/characters/${char.id}/nod.png`)),
@@ -234,100 +307,90 @@
       ctx.drawImage(img, x, y, nw, nh);
     }
 
-    function update(dt) {
+    function setTemporaryAction(char, action, label, seconds = 0.8) {
+      char.action = action;
+      char.actionLabel = label || action;
+      char.effectTimer = seconds;
+    }
+
+    function update(dt, time) {
       const active = characters[state.activeIndex];
-      if (state.keys.ArrowLeft) {
-        active.x = Math.max(220, active.x - dt * 220);
+      const move = {
+        left: state.keys.ArrowLeft || state.moveTouch === 'left',
+        right: state.keys.ArrowRight || state.moveTouch === 'right',
+        back: state.keys.ArrowUp || state.moveTouch === 'back',
+        forward: state.keys.ArrowDown || state.moveTouch === 'forward'
+      };
+
+      let moved = false;
+      if (move.left) {
+        active.x = clamp(active.x - dt * 180, 170, 900);
         active.facing = -1;
         active.action = 'walk';
-      } else if (state.keys.ArrowRight) {
-        active.x = Math.min(860, active.x + dt * 220);
+        active.actionLabel = '左走';
+        moved = true;
+      }
+      if (move.right) {
+        active.x = clamp(active.x + dt * 180, 170, 900);
         active.facing = 1;
         active.action = 'walk';
-      } else if (active.action === 'walk') {
-        active.action = active.talking ? 'talk' : 'idle';
+        active.actionLabel = '右走';
+        moved = true;
+      }
+      if (move.back) {
+        active.depth = clamp(active.depth - dt * 0.22, 0.14, 0.68);
+        active.action = 'walk_back';
+        active.actionLabel = '後退';
+        moved = true;
+      }
+      if (move.forward) {
+        active.depth = clamp(active.depth + dt * 0.22, 0.14, 0.68);
+        active.action = 'walk_forward';
+        active.actionLabel = '前進';
+        moved = true;
       }
 
-      for (const char of characters) {
+      if (!moved && ['walk', 'walk_back', 'walk_forward'].includes(active.action)) {
+        active.action = active.talking ? 'talk' : 'idle';
+        active.actionLabel = active.talking ? '聊天' : '待機';
+      }
+
+      characters.forEach(char => {
+        char.baseline = baselineFromDepth(char.depth);
+        char.scale = scaleFromDepth(char.depth);
         if (char.effectTimer > 0) {
           char.effectTimer -= dt;
           if (char.effectTimer <= 0) {
             char.action = char.talking ? 'talk' : 'idle';
+            char.actionLabel = char.talking ? '聊天' : '待機';
           }
         }
-      }
+      });
+      updateStatus();
     }
 
     function getFrame(char, time) {
       const set = state.images[char.id];
       if (char.action === 'talk') {
-        const idx = Math.floor(time * 6) % set.talk.length;
-        return set.talk[idx];
+        return set.talk[Math.floor(time * 6) % set.talk.length];
+      }
+      if (char.action === 'walk_back') {
+        return set.walkAway[Math.floor(time * 8) % set.walkAway.length];
+      }
+      if (char.action === 'walk_forward') {
+        const seq = set.walkAway;
+        return seq[seq.length - 1 - (Math.floor(time * 8) % seq.length)];
       }
       return set[char.action] || set.idle;
     }
 
-    function drawBubble(char) {
-      if (!char.talking) return;
-      const text = char.lines[char.lineIndex];
-      const w = 220;
-      const h = 74;
-      const x = char.x + 20;
-      const y = char.baseline - 300;
-      ctx.fillStyle = 'rgba(255,255,255,0.94)';
-      roundRect(ctx, x, y, w, h, 18, true, false);
-      ctx.fillStyle = '#44334d';
-      ctx.font = '18px Arial';
-      wrapText(text, x + 16, y + 28, w - 32, 22);
+    function roundRect(ctx, x, y, w, h, r, fill, stroke) {
       ctx.beginPath();
-      ctx.moveTo(x + 36, y + h);
-      ctx.lineTo(x + 56, y + h);
-      ctx.lineTo(x + 44, y + h + 16);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(255,255,255,0.94)';
-      ctx.fill();
-    }
-
-    function drawCharacter(char, time, isActive) {
-      const img = getFrame(char, time);
-      const bob = Math.sin(time * 4 + char.x * 0.01) * (isActive ? 5 : 2);
-      const y = char.baseline - img.height + bob;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(char.x + img.width / 2, char.baseline + 8, isActive ? 76 : 58, isActive ? 18 : 14, 0, 0, Math.PI * 2);
-      ctx.fillStyle = isActive ? 'rgba(255, 226, 120, 0.55)' : 'rgba(0,0,0,0.14)';
-      ctx.fill();
-      ctx.restore();
-
-      if (isActive) {
-        ctx.fillStyle = char.color;
-        roundRect(ctx, char.x + 36, y - 30, img.width - 72, 24, 12, true, false);
-        ctx.fillStyle = '#fff';
-        ctx.font = 'bold 15px Arial';
-        ctx.fillText(char.name, char.x + 52, y - 13);
-      }
-
-      ctx.save();
-      if ((char.facing || 1) < 0) {
-        ctx.translate(char.x + img.width / 2, 0);
-        ctx.scale(-1, 1);
-        ctx.drawImage(img, -img.width / 2, y);
-      } else {
-        ctx.drawImage(img, char.x, y);
-      }
-      ctx.restore();
-
-      drawBubble(char);
-    }
-
-    function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
-      ctx.beginPath();
-      ctx.moveTo(x + radius, y);
-      ctx.arcTo(x + width, y, x + width, y + height, radius);
-      ctx.arcTo(x + width, y + height, x, y + height, radius);
-      ctx.arcTo(x, y + height, x, y, radius);
-      ctx.arcTo(x, y, x + width, y, radius);
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
       ctx.closePath();
       if (fill) ctx.fill();
       if (stroke) ctx.stroke();
@@ -343,44 +406,114 @@
           ctx.fillText(line, x, yy);
           line = ch;
           yy += lineHeight;
-        } else {
-          line = test;
-        }
+        } else line = test;
       }
       if (line) ctx.fillText(line, x, yy);
+    }
+
+    function drawBubble(char, render) {
+      if (!char.talking) return;
+      const text = char.lines[char.lineIndex];
+      const x = render.x + 10;
+      const y = bubbleY(char, render.h);
+      const w = 240;
+      const h = 86;
+      ctx.fillStyle = 'rgba(255,255,255,0.96)';
+      roundRect(ctx, x, y, w, h, 18, true, false);
+      ctx.fillStyle = '#44334d';
+      ctx.font = '18px Arial';
+      wrapText(text, x + 16, y + 28, w - 30, 22);
+      ctx.beginPath();
+      ctx.moveTo(x + 36, y + h);
+      ctx.lineTo(x + 62, y + h);
+      ctx.lineTo(x + 46, y + h + 16);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(255,255,255,0.96)';
+      ctx.fill();
+    }
+
+    function drawCharacter(char, time, isActive) {
+      const raw = getFrame(char, time);
+      const bob = Math.sin(time * 4 + char.x * 0.01) * (isActive ? 4 : 2);
+      const w = Math.round(raw.width * char.scale);
+      const h = Math.round(raw.height * char.scale);
+      const x = Math.round(char.x);
+      const y = Math.round(char.baseline - h + bob);
+
+      ctx.beginPath();
+      ctx.ellipse(x + w / 2, char.baseline + 8, lerp(48, 78, char.depth), lerp(12, 18, char.depth), 0, 0, Math.PI * 2);
+      ctx.fillStyle = isActive ? 'rgba(255, 226, 120, 0.62)' : 'rgba(0,0,0,0.14)';
+      ctx.fill();
+
+      if (isActive) {
+        ctx.fillStyle = char.color;
+        roundRect(ctx, x + 28, y - 30, Math.max(100, w - 56), 24, 12, true, false);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 15px Arial';
+        ctx.fillText(char.name, x + 42, y - 13);
+      }
+
+      ctx.save();
+      if (char.action === 'walk' && (char.facing || 1) < 0) {
+        ctx.translate(x + w / 2, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(raw, -w / 2, y, w, h);
+      } else {
+        ctx.drawImage(raw, x, y, w, h);
+      }
+      ctx.restore();
+
+      drawBubble(char, {x, y, w, h});
+      return {x, y, w, h, baseline: char.baseline};
     }
 
     function draw(time) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       fitCover(state.background, canvas.width, canvas.height);
-      characters.forEach((char, index) => drawCharacter(char, time, index === state.activeIndex));
+
+      const sorted = [...characters].map((char, index) => ({char, index})).sort((a, b) => a.char.depth - b.char.depth);
+      sorted.forEach(({char, index}) => drawCharacter(char, time, index === state.activeIndex));
 
       ctx.fillStyle = 'rgba(20,20,30,0.62)';
-      roundRect(ctx, 18, 18, 360, 52, 14, true, false);
+      roundRect(ctx, 18, 18, 420, 58, 14, true, false);
       ctx.fillStyle = '#fff';
       ctx.font = '18px Arial';
-      ctx.fillText(`主控角色：${characters[state.activeIndex].name}`, 34, 50);
+      ctx.fillText(`主控角色：${characters[state.activeIndex].name}  ｜  點右邊大按鈕操作`, 34, 54);
     }
 
     function loop(ts) {
       const time = ts / 1000;
       const dt = state.lastTime ? (ts - state.lastTime) / 1000 : 0;
       state.lastTime = ts;
-      update(dt);
+      update(dt, time);
       draw(time);
       requestAnimationFrame(loop);
     }
 
     function triggerAction(action) {
       const active = characters[state.activeIndex];
-      active.action = action;
-      active.effectTimer = 0.8;
+      if (action === 'talkToggle') return toggleTalking();
+      if (action === 'nextLine') return nextLine();
+      if (action === 'reset') {
+        active.x = 430 + state.activeIndex * 120;
+        active.depth = 0.38 + (state.activeIndex % 2) * 0.08;
+        active.baseline = baselineFromDepth(active.depth);
+        active.scale = scaleFromDepth(active.depth);
+        active.action = active.talking ? 'talk' : 'idle';
+        active.actionLabel = '回中間';
+        return;
+      }
+      if (action === 'prevChar') return setActive(state.activeIndex - 1);
+      if (action === 'nextChar') return setActive(state.activeIndex + 1);
+      setTemporaryAction(active, action, ({wave:'揮手', happy:'開心', nod:'點頭'})[action] || action, 0.8);
     }
 
     function toggleTalking() {
       const active = characters[state.activeIndex];
       active.talking = !active.talking;
       active.action = active.talking ? 'talk' : 'idle';
+      active.actionLabel = active.talking ? '聊天' : '待機';
+      updateStatus();
     }
 
     function nextLine() {
@@ -388,15 +521,35 @@
       active.lineIndex = (active.lineIndex + 1) % active.lines.length;
       active.talking = true;
       active.action = 'talk';
+      active.actionLabel = '聊天';
+      updateStatus();
     }
 
     function setupCharacterState() {
       characters.forEach((char, i) => {
         char.facing = 1;
         char.action = 'idle';
+        char.actionLabel = '待機';
         char.effectTimer = 0;
         char.talking = false;
         char.lineIndex = 0;
+        char.baseline = baselineFromDepth(char.depth);
+        char.scale = scaleFromDepth(char.depth);
+      });
+    }
+
+    function bindButtons() {
+      document.querySelectorAll('[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => triggerAction(btn.dataset.action));
+      });
+      document.querySelectorAll('[data-move]').forEach(btn => {
+        const dir = btn.dataset.move;
+        const start = (e) => { e.preventDefault(); state.moveTouch = dir; };
+        const stop = (e) => { e.preventDefault(); if (state.moveTouch === dir) state.moveTouch = null; };
+        btn.addEventListener('pointerdown', start);
+        btn.addEventListener('pointerup', stop);
+        btn.addEventListener('pointercancel', stop);
+        btn.addEventListener('pointerleave', stop);
       });
     }
 
@@ -409,15 +562,13 @@
       if (e.key === 'h' || e.key === 'H') triggerAction('happy');
       if (e.key === 'n' || e.key === 'N') triggerAction('nod');
     });
-
-    window.addEventListener('keyup', (e) => {
-      state.keys[e.key] = false;
-    });
+    window.addEventListener('keyup', (e) => { state.keys[e.key] = false; });
 
     async function boot() {
       createCards();
       setupCharacterState();
       renderSpeechList();
+      bindButtons();
       await loadAssets();
       requestAnimationFrame(loop);
     }
