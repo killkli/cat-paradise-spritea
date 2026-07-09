@@ -1,0 +1,50 @@
+{
+  "project": "cat-paradise-spritea",
+  "style": "2D flat cartoon mascot sprites + cat paradise stages",
+  "characters": [
+    {
+      "id": "mochi",
+      "name": "Mochi",
+      "sheets": {
+        "a": "sprites/raw/characters/cat_mochi_sheet_a.png",
+        "b": "sprites/raw/characters/cat_mochi_sheet_b.png",
+        "c": "sprites/raw/characters/cat_mochi_sheet_c.png"
+      }
+    },
+    {
+      "id": "tiger",
+      "name": "Tiger",
+      "sheets": {
+        "a": "sprites/raw/characters/cat_tiger_sheet_a.png",
+        "b": "sprites/raw/characters/cat_tiger_sheet_b.png",
+        "c": "sprites/raw/characters/cat_tiger_sheet_c.png"
+      }
+    },
+    {
+      "id": "luna",
+      "name": "Luna",
+      "sheets": {
+        "a": "sprites/raw/characters/cat_luna_sheet_a.png",
+        "b": "sprites/raw/characters/cat_luna_sheet_b.png",
+        "c": "sprites/raw/characters/cat_luna_sheet_c.png"
+      }
+    },
+    {
+      "id": "cocoa",
+      "name": "Cocoa",
+      "sheets": {
+        "a": "sprites/raw/characters/cat_cocoa_sheet_a.png",
+        "b": "sprites/raw/characters/cat_cocoa_sheet_b.png",
+        "c": "sprites/raw/characters/cat_cocoa_sheet_c.png"
+      }
+    }
+  ],
+  "stages": [
+    "sprites/raw/stages/stage_main_stage.png",
+    "sprites/raw/stages/stage_cozy_cushion_lounge.png",
+    "sprites/raw/stages/stage_snack_garden_cafe.png",
+    "sprites/raw/stages/stage_moonlight_music_stage.png",
+    "sprites/raw/stages/stage_rocket_climber_zone.png",
+    "sprites/raw/stages/stage_royal_cat_castle_stage.png"
+  ]
+}
