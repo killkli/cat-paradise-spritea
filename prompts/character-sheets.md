@@ -7,6 +7,8 @@
 - same cat identity, same outfit, same proportions in every cell
 - full body, centered, body fills about 60% of each cell
 - cute 2D flat cartoon mascot style, clean vector-like finish
+- for any follow-up sheet generation, use the original character sheet as image edit / reference input to preserve character identity
+- do not rely on text-only prompts for newly added actions of an existing character
 
 ## Sheet A Layout
 1. talk_1 — mouth open, one paw raised

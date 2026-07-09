@@ -10,6 +10,11 @@
 
 ## 角色規格
 
+### 一致性規則
+- 後續補產新動作時，必須使用該角色既有 sprite sheet 作為 image edit 或 reference image。
+- 不接受只靠文字重述角色外觀來補產正式資產。
+- 正式納入資產庫前，新產 sheet 必須與原角色在配色、臉型、配件、比例上保持一致。
+
 ### 共通要求
 - full body, same cat identity in every cell
 - body fills around 60% of each cell
