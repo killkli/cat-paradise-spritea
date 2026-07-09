@@ -286,6 +286,12 @@
             await loadImage(asset(`sprites/processed/characters/${char.id}/walk_away_3.png`)),
             await loadImage(asset(`sprites/processed/characters/${char.id}/walk_away_4.png`))
           ],
+          walkToward: [
+            await loadImage(asset(`sprites/processed/characters/${char.id}/walk_toward_1.png`)),
+            await loadImage(asset(`sprites/processed/characters/${char.id}/walk_toward_2.png`)),
+            await loadImage(asset(`sprites/processed/characters/${char.id}/walk_toward_3.png`)),
+            await loadImage(asset(`sprites/processed/characters/${char.id}/walk_toward_4.png`))
+          ],
           wave: await loadImage(asset(`sprites/processed/characters/${char.id}/wave.png`)),
           happy: await loadImage(asset(`sprites/processed/characters/${char.id}/happy.png`)),
           nod: await loadImage(asset(`sprites/processed/characters/${char.id}/nod.png`)),
@@ -378,8 +384,7 @@
         return set.walkAway[Math.floor(time * 8) % set.walkAway.length];
       }
       if (char.action === 'walk_forward') {
-        const seq = set.walkAway;
-        return seq[seq.length - 1 - (Math.floor(time * 8) % seq.length)];
+        return set.walkToward[Math.floor(time * 8) % set.walkToward.length];
       }
       return set[char.action] || set.idle;
     }
