@@ -1,15 +1,52 @@
 {
-  "title": "cat-paradise-demo",
+  "title": "cat-paradise-all-cast-demo",
   "fps": 12,
   "canvas": {"width": 1280, "height": 720},
   "background": "sprites/raw/stages/stage_main_stage.png",
-  "character": "mochi",
-  "sequence": [
-    {"start": 0.0, "duration": 1.0, "action": "wave", "x": 240, "y": 520, "scale": 1.0},
-    {"start": 1.0, "duration": 1.2, "action": "talk", "x": 360, "y": 520, "scale": 1.0, "move_x": 120},
-    {"start": 2.2, "duration": 1.0, "action": "explain", "x": 480, "y": 520, "scale": 1.0},
-    {"start": 3.2, "duration": 1.0, "action": "point_right", "x": 620, "y": 520, "scale": 1.0},
-    {"start": 4.2, "duration": 1.0, "action": "happy", "x": 760, "y": 500, "scale": 1.05},
-    {"start": 5.2, "duration": 1.0, "action": "nod", "x": 900, "y": 520, "scale": 1.0}
+  "characters": [
+    {
+      "id": "tiger",
+      "label": "Tiger",
+      "base_x": 330,
+      "baseline_y": 545,
+      "scale": 0.72,
+      "segments": [
+        {"start": 0.0, "duration": 1.2, "action": "wave", "move_x": 24},
+        {"start": 4.8, "duration": 1.2, "action": "happy", "move_x": 10}
+      ]
+    },
+    {
+      "id": "mochi",
+      "label": "Mochi",
+      "base_x": 465,
+      "baseline_y": 535,
+      "scale": 0.82,
+      "segments": [
+        {"start": 1.2, "duration": 1.2, "action": "talk", "move_x": 12},
+        {"start": 2.4, "duration": 1.2, "action": "explain", "move_x": 8}
+      ]
+    },
+    {
+      "id": "luna",
+      "label": "Luna",
+      "base_x": 610,
+      "baseline_y": 535,
+      "scale": 0.82,
+      "segments": [
+        {"start": 3.6, "duration": 1.2, "action": "point_right", "move_x": 6},
+        {"start": 6.0, "duration": 1.2, "action": "nod", "move_x": 3}
+      ]
+    },
+    {
+      "id": "cocoa",
+      "label": "Cocoa",
+      "base_x": 745,
+      "baseline_y": 545,
+      "scale": 0.72,
+      "segments": [
+        {"start": 7.2, "duration": 1.2, "action": "raise_hand", "move_x": 0},
+        {"start": 8.4, "duration": 1.2, "action": "surprised", "move_x": 0}
+      ]
+    }
   ]
 }
