@@ -1,0 +1,15 @@
+{
+  "title": "cat-paradise-demo",
+  "fps": 12,
+  "canvas": {"width": 1280, "height": 720},
+  "background": "sprites/raw/stages/stage_main_stage.png",
+  "character": "mochi",
+  "sequence": [
+    {"start": 0.0, "duration": 1.0, "action": "wave", "x": 240, "y": 520, "scale": 1.0},
+    {"start": 1.0, "duration": 1.2, "action": "talk", "x": 360, "y": 520, "scale": 1.0, "move_x": 120},
+    {"start": 2.2, "duration": 1.0, "action": "explain", "x": 480, "y": 520, "scale": 1.0},
+    {"start": 3.2, "duration": 1.0, "action": "point_right", "x": 620, "y": 520, "scale": 1.0},
+    {"start": 4.2, "duration": 1.0, "action": "happy", "x": 760, "y": 500, "scale": 1.05},
+    {"start": 5.2, "duration": 1.0, "action": "nod", "x": 900, "y": 520, "scale": 1.0}
+  ]
+}
