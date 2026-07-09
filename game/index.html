@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cat Paradise Kids Game</title>
+  <style>
+    :root {
+      --bg: #fff8ef;
+      --panel: rgba(255,255,255,0.88);
+      --accent: #ff7fb0;
+      --accent-2: #7c5cff;
+      --text: #3d3142;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, "Noto Sans TC", sans-serif;
+      background: linear-gradient(180deg, #fff6e7, #ffe7f3);
+      color: var(--text);
+    }
+    .app {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .subtitle { margin: 0 0 14px; font-size: 15px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 16px;
+      align-items: start;
+    }
+    canvas {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border-radius: 18px;
+      background: #ddd;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.14);
+    }
+    .panel {
+      background: var(--panel);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+      backdrop-filter: blur(8px);
+    }
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card {
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 10px;
+      background: white;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease;
+      font-size: 14px;
+    }
+    .card.active {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255,127,176,0.22);
+    }
+    .keys {
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .key {
+      display: inline-block;
+      min-width: 28px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #f4ebff;
+      border: 1px solid #dbcaff;
+      font-weight: 700;
+      text-align: center;
+      margin-right: 6px;
+    }
+    .speech-list {
+      margin-top: 12px;
+      font-size: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .footer-note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #6e5a75;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>貓咪樂園舞台遊戲</h1>
+    <p class="subtitle">讓小朋友控制貓咪走路、聊天、揮手與開心表演。</p>
+    <div class="layout">
+      <div>
+        <canvas id="game" width="1280" height="720"></canvas>
+      </div>
+      <div class="panel">
+        <h2>選角色</h2>
+        <div class="cards" id="cards"></div>
+        <h2>操作方式</h2>
+        <div class="keys">
+          <div><span class="key">1-4</span>切換主控貓咪</div>
+          <div><span class="key">←</span><span class="key">→</span>左右走路</div>
+          <div><span class="key">Space</span>開始 / 停止聊天</div>
+          <div><span class="key">Enter</span>切換下一句台詞</div>
+          <div><span class="key">W</span>揮手</div>
+          <div><span class="key">H</span>開心</div>
+          <div><span class="key">N</span>點頭</div>
+        </div>
+        <div class="speech-list" id="speechList"></div>
+        <div class="footer-note">主控角色會有亮光底座與對話泡泡。</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const cardsEl = document.getElementById('cards');
+    const speechListEl = document.getElementById('speechList');
+
+    const characters = [
+      {
+        id: 'mochi', name: 'Mochi', color: '#7fdcc8', x: 430, baseline: 545,
+        lines: ['你好，我是 Mochi！', '我們一起在舞台上玩吧！', '按空白鍵就可以聊天喔！']
+      },
+      {
+        id: 'tiger', name: 'Tiger', color: '#ffb25c', x: 320, baseline: 555,
+        lines: ['我是 Tiger，我最會走來走去！', '按左右鍵讓我表演走路吧！', '我們一起探險！']
+      },
+      {
+        id: 'luna', name: 'Luna', color: '#9e8cff', x: 590, baseline: 545,
+        lines: ['我是 Luna，我喜歡優雅地說話。', '你可以讓我點頭或指方向。', '舞台燈光好漂亮喔！']
+      },
+      {
+        id: 'cocoa', name: 'Cocoa', color: '#ffd65e', x: 770, baseline: 555,
+        lines: ['我是 Cocoa，我最喜歡跟朋友聊天。', '按 W 看我揮手！', '大家一起玩最開心！']
+      }
+    ];
+
+    const state = {
+      activeIndex: 0,
+      keys: {},
+      lastTime: 0,
+      background: null,
+      images: {},
+      actions: ['idle', 'walk', 'wave', 'happy', 'nod'],
+    };
+
+    function asset(path) {
+      return `../${path}`;
+    }
+
+    function createCards() {
+      cardsEl.innerHTML = '';
+      characters.forEach((char, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'card';
+        btn.innerHTML = `<strong>${index + 1}. ${char.name}</strong><br>主控切換`;
+        btn.addEventListener('click', () => setActive(index));
+        cardsEl.appendChild(btn);
+      });
+      renderCards();
+    }
+
+    function renderCards() {
+      [...cardsEl.children].forEach((el, index) => {
+        el.classList.toggle('active', index === state.activeIndex);
+      });
+    }
+
+    function renderSpeechList() {
+      const active = characters[state.activeIndex];
+      speechListEl.innerHTML = `<strong>目前台詞：</strong>${active.lines.map((t, i) => `<div>${i + 1}. ${t}</div>`).join('')}`;
+    }
+
+    function setActive(index) {
+      state.activeIndex = index;
+      renderCards();
+      renderSpeechList();
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    async function loadAssets() {
+      state.background = await loadImage(asset('sprites/raw/stages/stage_main_stage.png'));
+      for (const char of characters) {
+        state.images[char.id] = {
+          idle: await loadImage(asset(`sprites/processed/characters/${char.id}/idle.png`)),
+          walk: await loadImage(asset(`sprites/processed/characters/${char.id}/walk.png`)),
+          wave: await loadImage(asset(`sprites/processed/characters/${char.id}/wave.png`)),
+          happy: await loadImage(asset(`sprites/processed/characters/${char.id}/happy.png`)),
+          nod: await loadImage(asset(`sprites/processed/characters/${char.id}/nod.png`)),
+          talk: [
+            await loadImage(asset(`sprites/processed/characters/${char.id}/talk_1.png`)),
+            await loadImage(asset(`sprites/processed/characters/${char.id}/talk_2.png`)),
+            await loadImage(asset(`sprites/processed/characters/${char.id}/talk_3.png`))
+          ]
+        };
+      }
+    }
+
+    function fitCover(img, w, h) {
+      const scale = Math.max(w / img.width, h / img.height);
+      const nw = img.width * scale;
+      const nh = img.height * scale;
+      const x = (w - nw) / 2;
+      const y = (h - nh) / 2;
+      ctx.drawImage(img, x, y, nw, nh);
+    }
+
+    function update(dt) {
+      const active = characters[state.activeIndex];
+      if (state.keys.ArrowLeft) {
+        active.x = Math.max(220, active.x - dt * 220);
+        active.facing = -1;
+        active.action = 'walk';
+      } else if (state.keys.ArrowRight) {
+        active.x = Math.min(860, active.x + dt * 220);
+        active.facing = 1;
+        active.action = 'walk';
+      } else if (active.action === 'walk') {
+        active.action = active.talking ? 'talk' : 'idle';
+      }
+
+      for (const char of characters) {
+        if (char.effectTimer > 0) {
+          char.effectTimer -= dt;
+          if (char.effectTimer <= 0) {
+            char.action = char.talking ? 'talk' : 'idle';
+          }
+        }
+      }
+    }
+
+    function getFrame(char, time) {
+      const set = state.images[char.id];
+      if (char.action === 'talk') {
+        const idx = Math.floor(time * 6) % set.talk.length;
+        return set.talk[idx];
+      }
+      return set[char.action] || set.idle;
+    }
+
+    function drawBubble(char) {
+      if (!char.talking) return;
+      const text = char.lines[char.lineIndex];
+      const w = 220;
+      const h = 74;
+      const x = char.x + 20;
+      const y = char.baseline - 300;
+      ctx.fillStyle = 'rgba(255,255,255,0.94)';
+      roundRect(ctx, x, y, w, h, 18, true, false);
+      ctx.fillStyle = '#44334d';
+      ctx.font = '18px Arial';
+      wrapText(text, x + 16, y + 28, w - 32, 22);
+      ctx.beginPath();
+      ctx.moveTo(x + 36, y + h);
+      ctx.lineTo(x + 56, y + h);
+      ctx.lineTo(x + 44, y + h + 16);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(255,255,255,0.94)';
+      ctx.fill();
+    }
+
+    function drawCharacter(char, time, isActive) {
+      const img = getFrame(char, time);
+      const bob = Math.sin(time * 4 + char.x * 0.01) * (isActive ? 5 : 2);
+      const y = char.baseline - img.height + bob;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(char.x + img.width / 2, char.baseline + 8, isActive ? 76 : 58, isActive ? 18 : 14, 0, 0, Math.PI * 2);
+      ctx.fillStyle = isActive ? 'rgba(255, 226, 120, 0.55)' : 'rgba(0,0,0,0.14)';
+      ctx.fill();
+      ctx.restore();
+
+      if (isActive) {
+        ctx.fillStyle = char.color;
+        roundRect(ctx, char.x + 36, y - 30, img.width - 72, 24, 12, true, false);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 15px Arial';
+        ctx.fillText(char.name, char.x + 52, y - 13);
+      }
+
+      ctx.save();
+      if ((char.facing || 1) < 0) {
+        ctx.translate(char.x + img.width / 2, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(img, -img.width / 2, y);
+      } else {
+        ctx.drawImage(img, char.x, y);
+      }
+      ctx.restore();
+
+      drawBubble(char);
+    }
+
+    function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + width, y, x + width, y + height, radius);
+      ctx.arcTo(x + width, y + height, x, y + height, radius);
+      ctx.arcTo(x, y + height, x, y, radius);
+      ctx.arcTo(x, y, x + width, y, radius);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    function wrapText(text, x, y, maxWidth, lineHeight) {
+      const chars = [...text];
+      let line = '';
+      let yy = y;
+      for (const ch of chars) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, yy);
+          line = ch;
+          yy += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, yy);
+    }
+
+    function draw(time) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      fitCover(state.background, canvas.width, canvas.height);
+      characters.forEach((char, index) => drawCharacter(char, time, index === state.activeIndex));
+
+      ctx.fillStyle = 'rgba(20,20,30,0.62)';
+      roundRect(ctx, 18, 18, 360, 52, 14, true, false);
+      ctx.fillStyle = '#fff';
+      ctx.font = '18px Arial';
+      ctx.fillText(`主控角色：${characters[state.activeIndex].name}`, 34, 50);
+    }
+
+    function loop(ts) {
+      const time = ts / 1000;
+      const dt = state.lastTime ? (ts - state.lastTime) / 1000 : 0;
+      state.lastTime = ts;
+      update(dt);
+      draw(time);
+      requestAnimationFrame(loop);
+    }
+
+    function triggerAction(action) {
+      const active = characters[state.activeIndex];
+      active.action = action;
+      active.effectTimer = 0.8;
+    }
+
+    function toggleTalking() {
+      const active = characters[state.activeIndex];
+      active.talking = !active.talking;
+      active.action = active.talking ? 'talk' : 'idle';
+    }
+
+    function nextLine() {
+      const active = characters[state.activeIndex];
+      active.lineIndex = (active.lineIndex + 1) % active.lines.length;
+      active.talking = true;
+      active.action = 'talk';
+    }
+
+    function setupCharacterState() {
+      characters.forEach((char, i) => {
+        char.facing = 1;
+        char.action = 'idle';
+        char.effectTimer = 0;
+        char.talking = false;
+        char.lineIndex = 0;
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      state.keys[e.key] = true;
+      if (['1','2','3','4'].includes(e.key)) setActive(Number(e.key) - 1);
+      if (e.key === ' ') { e.preventDefault(); toggleTalking(); }
+      if (e.key === 'Enter') nextLine();
+      if (e.key === 'w' || e.key === 'W') triggerAction('wave');
+      if (e.key === 'h' || e.key === 'H') triggerAction('happy');
+      if (e.key === 'n' || e.key === 'N') triggerAction('nod');
+    });
+
+    window.addEventListener('keyup', (e) => {
+      state.keys[e.key] = false;
+    });
+
+    async function boot() {
+      createCards();
+      setupCharacterState();
+      renderSpeechList();
+      await loadAssets();
+      requestAnimationFrame(loop);
+    }
+
+    boot().catch(err => {
+      console.error(err);
+      alert('載入遊戲資產失敗，請檢查檔案路徑。');
+    });
+  </script>
+</body>
+</html>
