@@ -1,0 +1,33 @@
+{
+  "categories": [
+    {
+      "category": "cocoa",
+      "total": 16,
+      "ok": 16,
+      "broken": 0
+    },
+    {
+      "category": "luna",
+      "total": 16,
+      "ok": 16,
+      "broken": 0
+    },
+    {
+      "category": "mochi",
+      "total": 16,
+      "ok": 16,
+      "broken": 0
+    },
+    {
+      "category": "tiger",
+      "total": 16,
+      "ok": 16,
+      "broken": 0
+    }
+  ],
+  "summary": {
+    "total_ok": 64,
+    "total_broken": 0,
+    "broken_list": []
+  }
+}

@@ -1,0 +1,386 @@
+[
+  {
+    "character": "mochi",
+    "sheet": "a",
+    "action": "talk_1",
+    "path": "sprites/processed/characters/mochi/talk_1.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "a",
+    "action": "talk_2",
+    "path": "sprites/processed/characters/mochi/talk_2.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "a",
+    "action": "talk_3",
+    "path": "sprites/processed/characters/mochi/talk_3.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "a",
+    "action": "idle",
+    "path": "sprites/processed/characters/mochi/idle.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "b",
+    "action": "explain",
+    "path": "sprites/processed/characters/mochi/explain.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "b",
+    "action": "point_up",
+    "path": "sprites/processed/characters/mochi/point_up.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "b",
+    "action": "point_left",
+    "path": "sprites/processed/characters/mochi/point_left.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "b",
+    "action": "count",
+    "path": "sprites/processed/characters/mochi/count.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "c",
+    "action": "wave",
+    "path": "sprites/processed/characters/mochi/wave.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "c",
+    "action": "think",
+    "path": "sprites/processed/characters/mochi/think.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "c",
+    "action": "happy",
+    "path": "sprites/processed/characters/mochi/happy.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "c",
+    "action": "walk",
+    "path": "sprites/processed/characters/mochi/walk.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "d",
+    "action": "nod",
+    "path": "sprites/processed/characters/mochi/nod.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "d",
+    "action": "surprised",
+    "path": "sprites/processed/characters/mochi/surprised.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "d",
+    "action": "raise_hand",
+    "path": "sprites/processed/characters/mochi/raise_hand.png"
+  },
+  {
+    "character": "mochi",
+    "sheet": "d",
+    "action": "point_right",
+    "path": "sprites/processed/characters/mochi/point_right.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "a",
+    "action": "talk_1",
+    "path": "sprites/processed/characters/tiger/talk_1.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "a",
+    "action": "talk_2",
+    "path": "sprites/processed/characters/tiger/talk_2.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "a",
+    "action": "talk_3",
+    "path": "sprites/processed/characters/tiger/talk_3.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "a",
+    "action": "idle",
+    "path": "sprites/processed/characters/tiger/idle.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "b",
+    "action": "explain",
+    "path": "sprites/processed/characters/tiger/explain.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "b",
+    "action": "point_up",
+    "path": "sprites/processed/characters/tiger/point_up.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "b",
+    "action": "point_left",
+    "path": "sprites/processed/characters/tiger/point_left.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "b",
+    "action": "count",
+    "path": "sprites/processed/characters/tiger/count.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "c",
+    "action": "wave",
+    "path": "sprites/processed/characters/tiger/wave.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "c",
+    "action": "think",
+    "path": "sprites/processed/characters/tiger/think.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "c",
+    "action": "happy",
+    "path": "sprites/processed/characters/tiger/happy.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "c",
+    "action": "walk",
+    "path": "sprites/processed/characters/tiger/walk.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "d",
+    "action": "nod",
+    "path": "sprites/processed/characters/tiger/nod.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "d",
+    "action": "surprised",
+    "path": "sprites/processed/characters/tiger/surprised.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "d",
+    "action": "raise_hand",
+    "path": "sprites/processed/characters/tiger/raise_hand.png"
+  },
+  {
+    "character": "tiger",
+    "sheet": "d",
+    "action": "point_right",
+    "path": "sprites/processed/characters/tiger/point_right.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "a",
+    "action": "talk_1",
+    "path": "sprites/processed/characters/luna/talk_1.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "a",
+    "action": "talk_2",
+    "path": "sprites/processed/characters/luna/talk_2.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "a",
+    "action": "talk_3",
+    "path": "sprites/processed/characters/luna/talk_3.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "a",
+    "action": "idle",
+    "path": "sprites/processed/characters/luna/idle.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "b",
+    "action": "explain",
+    "path": "sprites/processed/characters/luna/explain.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "b",
+    "action": "point_up",
+    "path": "sprites/processed/characters/luna/point_up.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "b",
+    "action": "point_left",
+    "path": "sprites/processed/characters/luna/point_left.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "b",
+    "action": "count",
+    "path": "sprites/processed/characters/luna/count.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "c",
+    "action": "wave",
+    "path": "sprites/processed/characters/luna/wave.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "c",
+    "action": "think",
+    "path": "sprites/processed/characters/luna/think.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "c",
+    "action": "happy",
+    "path": "sprites/processed/characters/luna/happy.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "c",
+    "action": "walk",
+    "path": "sprites/processed/characters/luna/walk.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "d",
+    "action": "nod",
+    "path": "sprites/processed/characters/luna/nod.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "d",
+    "action": "surprised",
+    "path": "sprites/processed/characters/luna/surprised.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "d",
+    "action": "raise_hand",
+    "path": "sprites/processed/characters/luna/raise_hand.png"
+  },
+  {
+    "character": "luna",
+    "sheet": "d",
+    "action": "point_right",
+    "path": "sprites/processed/characters/luna/point_right.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "a",
+    "action": "talk_1",
+    "path": "sprites/processed/characters/cocoa/talk_1.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "a",
+    "action": "talk_2",
+    "path": "sprites/processed/characters/cocoa/talk_2.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "a",
+    "action": "talk_3",
+    "path": "sprites/processed/characters/cocoa/talk_3.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "a",
+    "action": "idle",
+    "path": "sprites/processed/characters/cocoa/idle.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "b",
+    "action": "explain",
+    "path": "sprites/processed/characters/cocoa/explain.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "b",
+    "action": "point_up",
+    "path": "sprites/processed/characters/cocoa/point_up.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "b",
+    "action": "point_left",
+    "path": "sprites/processed/characters/cocoa/point_left.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "b",
+    "action": "count",
+    "path": "sprites/processed/characters/cocoa/count.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "c",
+    "action": "wave",
+    "path": "sprites/processed/characters/cocoa/wave.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "c",
+    "action": "think",
+    "path": "sprites/processed/characters/cocoa/think.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "c",
+    "action": "happy",
+    "path": "sprites/processed/characters/cocoa/happy.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "c",
+    "action": "walk",
+    "path": "sprites/processed/characters/cocoa/walk.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "d",
+    "action": "nod",
+    "path": "sprites/processed/characters/cocoa/nod.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "d",
+    "action": "surprised",
+    "path": "sprites/processed/characters/cocoa/surprised.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "d",
+    "action": "raise_hand",
+    "path": "sprites/processed/characters/cocoa/raise_hand.png"
+  },
+  {
+    "character": "cocoa",
+    "sheet": "d",
+    "action": "point_right",
+    "path": "sprites/processed/characters/cocoa/point_right.png"
+  }
+]

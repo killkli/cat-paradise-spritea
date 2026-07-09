@@ -6,6 +6,8 @@
     "actions": ["nod", "surprised", "raise_hand", "point_right"],
     "generation_rule": "Use the original character sheet as image-edit input and prior sheets as references to preserve identity."
   },
+  "processed_frames_manifest": "output/processed-frames.json",
+  "processed_qc_report": "output/qc_report.json",
   "characters": [
     {
       "id": "mochi",
@@ -15,7 +17,8 @@
         "b": "sprites/raw/characters/cat_mochi_sheet_b.png",
         "c": "sprites/raw/characters/cat_mochi_sheet_c.png",
         "d": "sprites/raw/characters/cat_mochi_sheet_d.png"
-      }
+      },
+      "processed_dir": "sprites/processed/characters/mochi"
     },
     {
       "id": "tiger",
@@ -25,7 +28,8 @@
         "b": "sprites/raw/characters/cat_tiger_sheet_b.png",
         "c": "sprites/raw/characters/cat_tiger_sheet_c.png",
         "d": "sprites/raw/characters/cat_tiger_sheet_d.png"
-      }
+      },
+      "processed_dir": "sprites/processed/characters/tiger"
     },
     {
       "id": "luna",
@@ -35,7 +39,8 @@
         "b": "sprites/raw/characters/cat_luna_sheet_b.png",
         "c": "sprites/raw/characters/cat_luna_sheet_c.png",
         "d": "sprites/raw/characters/cat_luna_sheet_d.png"
-      }
+      },
+      "processed_dir": "sprites/processed/characters/luna"
     },
     {
       "id": "cocoa",
@@ -45,7 +50,8 @@
         "b": "sprites/raw/characters/cat_cocoa_sheet_b.png",
         "c": "sprites/raw/characters/cat_cocoa_sheet_c.png",
         "d": "sprites/raw/characters/cat_cocoa_sheet_d.png"
-      }
+      },
+      "processed_dir": "sprites/processed/characters/cocoa"
     }
   ],
   "stages": [
