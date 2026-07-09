@@ -28,6 +28,12 @@
 3. happy — joyful jump or celebration pose
 4. walk — side-view stepping pose for walk base
 
+## Sheet D Layout
+1. nod — gentle nodding pose, agreeing expression
+2. surprised — surprised reaction, widened eyes, perked ears
+3. raise_hand — one paw raised high like asking a question
+4. point_right — one paw pointing to the right side of the stage
+
 ## Characters
 - Mochi: cream white ragdoll cat, blue eyes, soft pink inner ears, mint green bow tie
 - Tiger: orange tabby cat, amber eyes, darker orange stripes, red scarf

@@ -69,6 +69,12 @@
 3. happy — 開心跳起 / 慶祝姿勢
 4. walk — 側身踏步一格，適合作為走路循環基底
 
+### Sheet D — Advanced Interaction
+1. nod — 點頭認同、眼神溫和
+2. surprised — 驚訝反應、耳朵立起
+3. raise_hand — 舉爪發問 / 搶答
+4. point_right — 向右指向舞台另一側
+
 ## 舞台 / 場景規格
 
 所有舞台圖皆為單張背景 sprite，統一 16:9 構圖、無角色。
@@ -81,10 +87,10 @@
 6. `royal_cat_castle_stage`：城堡舞台、紅毯、皇冠裝飾
 
 ## 命名規則
-- 角色 sheet：`cat_<name>_sheet_[a|b|c].png`
+- 角色 sheet：`cat_<name>_sheet_[a|b|c|d].png`
 - 舞台：`stage_<scene>.png`
 
 ## 後續可延伸
 - 可將 Sheet C 的 walk 單獨擴充成 4-frame walk sheet
-- 可再補 `surprised`, `nod`, `raise_hand` 等動作
+- 可再補 `bow`, `dance`, `sit`, `walk_2` 等動作
 - 可把舞台拆成 foreground / midground / background 分層

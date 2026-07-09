@@ -19,6 +19,11 @@
 - Stages: 6 images
 - Total raw generated images = 18
 
+## Advanced Pack v1
+- 4 cats × 1 advanced sheet (Sheet D) = 4 additional images
+- Advanced actions: `nod`, `surprised`, `raise_hand`, `point_right`
+- All Sheet D generations must use the original character sheet as image-edit input, with prior sheets as reference images where available.
+
 ## 後續接動畫時的建議
 - 將角色 sheet 經 sprite_processor 切成透明 PNG
 - 為 walk 類動作另補 4 幀專用走路 sheet
